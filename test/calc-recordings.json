@@ -1,0 +1,1094 @@
+{
+ "[\"/api/tools/check-rules\",{\"firm\":\"tradeify\",\"plan\":\"50K Growth\",\"trades\":[{\"time\":\"2026-11-24T15:00:00Z\",\"pnl\":1200,\"symbol\":\"NQ\",\"size\":1},{\"time\":\"2026-11-25T15:00:00Z\",\"pnl\":-1500,\"symbol\":\"NQ\",\"size\":1},{\"time\":\"2026-11-26T15:00:00Z\",\"pnl\":400,\"symbol\":\"NQ\",\"size\":1}]},[]]": {
+  "status": 200,
+  "body": {
+   "firm": {
+    "slug": "tradeify",
+    "name": "Tradeify"
+   },
+   "plan": {
+    "name": "50K Growth",
+    "accountSize": 50000,
+    "priceUsd": 99,
+    "steps": 1,
+    "source": "https://tradeify.co/rules"
+   },
+   "phase": "challenge",
+   "step": 1,
+   "verdict": "breach",
+   "summary": "Tradeify 50K Growth (challenge): BREACH of consistency rule (soft: blocks passing/payout or pauses the day, the account stays open). 3 trading day(s), net $100. Not in our data: max position size, news trading, weekend holding, overnight holding.",
+   "input": {
+    "mode": "trades",
+    "tradingDays": 3,
+    "trades": 3,
+    "startingBalance": 50000,
+    "endBalance": 50100,
+    "netPnl": 100,
+    "firstDay": "2026-11-24",
+    "lastDay": "2026-11-26"
+   },
+   "checks": [
+    {
+     "rule": "daily_loss",
+     "label": "Daily loss limit",
+     "status": "not_applicable",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "This plan has no daily loss limit.",
+     "ruleText": "Daily loss: none.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "max_drawdown",
+     "label": "Max drawdown",
+     "status": "pass",
+     "hardFail": true,
+     "closeness": {
+      "used": 1500,
+      "limit": 2000,
+      "usedPct": 75,
+      "remaining": 500,
+      "remainingPct": 25,
+      "at": "2026-11-25",
+      "unit": "usd"
+     },
+     "detail": "$2,000 max loss (4%), end-of-day trailing: the floor moves up with the highest closing balance. Closest point 2026-11-25: $500 above the floor of $49,200 (75% of the allowance used). Floor now $49,200, balance $50,100.",
+     "ruleText": "Max loss: 4% of the account size (eod-trailing).",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "consistency",
+     "label": "Consistency rule",
+     "status": "breach",
+     "hardFail": false,
+     "closeness": {
+      "used": 1200,
+      "limit": 40,
+      "usedPct": 3000,
+      "remaining": -1160,
+      "remainingPct": -2900,
+      "at": "2026-11-24",
+      "unit": "usd"
+     },
+     "detail": "Best day 2026-11-24: $1,200 = 1200% of total profit $100 (limit 40%). Over the limit: total profit must reach about $3,000 ($2,900 more) before you can pass or be paid; most firms do not end the account for this.",
+     "ruleText": "Consistency: best day at most 40%.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "min_trading_days",
+     "label": "Minimum trading days",
+     "status": "pass",
+     "hardFail": false,
+     "closeness": {
+      "used": 3,
+      "limit": 1,
+      "usedPct": 300,
+      "remaining": -2,
+      "remainingPct": -200,
+      "at": "2026-11-26",
+      "unit": "days"
+     },
+     "detail": "3 trading days, minimum 1 met.",
+     "ruleText": "Minimum trading days: 1.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "profit_target",
+     "label": "Profit target (step 1 of 1)",
+     "status": "in_progress",
+     "hardFail": false,
+     "closeness": {
+      "used": 100,
+      "limit": 3000,
+      "usedPct": 3.3,
+      "remaining": 2900,
+      "remainingPct": 96.7,
+      "at": "2026-11-26",
+      "unit": "usd"
+     },
+     "detail": "Profit $100 of $3,000 (6%), 3.3% of the way; $2,900 to go.",
+     "ruleText": "Profit target: step 1 6%.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "max_position_size",
+     "label": "Max position size",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "No maximum position size recorded for this plan.",
+     "ruleText": "Position size: not recorded.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "news_trading",
+     "label": "News trading",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "News trading rule not recorded for Tradeify.",
+     "ruleText": "News trading: not recorded.",
+     "source": null,
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "weekend_holding",
+     "label": "Weekend holding",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "Weekend holding rule not recorded for Tradeify.",
+     "ruleText": "Weekend holding: not recorded.",
+     "source": null,
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "overnight_holding",
+     "label": "Overnight holding",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "No overnight-holding restriction recorded for this plan.",
+     "ruleText": "Overnight holding: not recorded.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    }
+   ],
+   "assumptions": [
+    "Trades are grouped into trading days by the UTC date of their close time; firms reset days at their own hour (for example 5 PM New York for futures), so a trade near midnight UTC may fall in another firm day.",
+    "Balances move by closed P&L only. Open (unrealised) losses are not in the input, so equity-based limits can be hit earlier than shown here.",
+    "Warn threshold: 80% of a limit used.",
+    "Trailing drawdown starts from a high-water mark of $50,000; open-profit peaks are not in the input.",
+    "No lock level recorded for the trailing floor, so it keeps trailing."
+   ],
+   "checkedAt": "2026-12-01T06:00:00.000Z",
+   "sources": [
+    {
+     "label": "Tradeify official rules",
+     "url": "https://tradeify.co/rules"
+    }
+   ]
+  }
+ },
+ "[\"/api/tools/check-rules\",{\"firm\":\"tradeify\",\"days\":[{\"date\":\"2026-11-24\",\"pnl\":10}]},[]]": {
+  "status": 400,
+  "body": {
+   "error": "bad_request",
+   "message": "2 Tradeify plans match; pass \"plan\" with one of: 50K Growth; 100K Growth"
+  }
+ },
+ "[\"/api/tools/check-rules\",{\"firm\":\"tradeify\",\"plan\":\"50K Growth\"},[]]": {
+  "status": 400,
+  "body": {
+   "error": "bad_request",
+   "message": "send either trades (list of {time, pnl, symbol?, size?, openTime?, duringNews?}) or days (list of {date, pnl, low?, high?}), not both"
+  }
+ },
+ "[\"/api/tools/check-rules\",{\"firm\":\"offchainfx\",\"days\":[{\"date\":\"2026-11-24\",\"pnl\":10}]},[]]": {
+  "status": 404,
+  "body": {
+   "error": "not_found",
+   "message": "no rules recorded for firm \"offchainfx\" (GET /api/rules lists the firms with rules)"
+  }
+ },
+ "[\"/api/tools/payout-calendar\",{\"firm\":\"phidias\",\"startDate\":\"2026-12-01\",\"count\":\"2\"},[]]": {
+  "status": 200,
+  "body": {
+   "firm": {
+    "slug": "phidias",
+    "name": "Phidias"
+   },
+   "asOf": "2026-12-02",
+   "countsTradingDays": "Monday to Friday (UTC); exchange holidays are not modelled",
+   "plans": [
+    {
+     "plan": {
+      "name": "50K Static",
+      "accountSize": 50000,
+      "priceUsd": 120,
+      "steps": 1,
+      "source": "https://phidiaspropfirm.com/rules"
+     },
+     "anchor": {
+      "kind": "start",
+      "date": "2026-12-01"
+     },
+     "cadence": {
+      "kind": "interval",
+      "every": 7,
+      "unit": "calendar",
+      "minCalendarDays": null,
+      "first": {
+       "n": 7,
+       "unit": "calendar"
+      },
+      "text": "weekly",
+      "firstPayoutDays": 7
+     },
+     "dates": [
+      {
+       "n": 1,
+       "date": "2026-12-08",
+       "status": "upcoming",
+       "basis": "first payout after 7 calendar days from the start (firstPayoutDays 7)"
+      },
+      {
+       "n": 2,
+       "date": "2026-12-15",
+       "status": "upcoming",
+       "basis": "cycle: every 7 calendar days after the previous payout"
+      }
+     ],
+     "repeats": null,
+     "conditions": [
+      "Cadence as published: weekly."
+     ],
+     "ruleText": "Payout cadence: weekly; first payout after 7 days; min trading days not recorded.",
+     "source": "https://phidiaspropfirm.com/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    }
+   ],
+   "assumptions": [
+    "Earliest possible dates: a cycle counted in winning or profitable days assumes every trading day qualifies; each losing or small day pushes the date back by one trading day.",
+    "The start date counts as trading day 1 when it is a trading day.",
+    "Dates are when you can request; processing time is extra (see the conditions)."
+   ],
+   "checkedAt": "2026-12-01T06:00:00.000Z",
+   "sources": [
+    {
+     "label": "Phidias official rules",
+     "url": "https://phidiaspropfirm.com/rules"
+    }
+   ]
+  }
+ },
+ "[\"/api/tools/cost-to-funded\",{\"firm\":\"tradeify\",\"accountSize\":\"50000\"},[]]": {
+  "status": 200,
+  "body": {
+   "firm": {
+    "slug": "tradeify",
+    "name": "Tradeify"
+   },
+   "plans": [
+    {
+     "plan": {
+      "name": "50K Growth",
+      "accountSize": 50000,
+      "priceUsd": 99,
+      "steps": 1,
+      "source": "https://tradeify.co/rules"
+     },
+     "billing": "one-time",
+     "evaluationFee": {
+      "listUsd": 99,
+      "usd": 99,
+      "basis": "one-time evaluation price (list)"
+     },
+     "retry": {
+      "usd": 99,
+      "basis": "no reset price recorded: a retry is priced as a new purchase"
+     },
+     "activationFee": {
+      "usd": null,
+      "basis": "not recorded: our notes for this plan do not state an activation fee; counted as $0",
+      "alternatives": []
+     },
+     "deal": null,
+     "dealsSkipped": [],
+     "passRate": {
+      "pct": 10,
+      "lowPct": 5,
+      "highPct": 20,
+      "origin": "default",
+      "label": "Default assumption, not measured for this firm or plan: 10% chance to pass per attempt, range 5% to 20%. Send passRatePct (and passRateLowPct/passRateHighPct) with your own estimate.",
+      "source": null
+     },
+     "scenarios": [
+      {
+       "name": "expected",
+       "passRatePct": 10,
+       "expectedAttempts": 10,
+       "costUsd": 990,
+       "costWithDealUsd": null
+      },
+      {
+       "name": "optimistic",
+       "passRatePct": 20,
+       "expectedAttempts": 5,
+       "costUsd": 495,
+       "costWithDealUsd": null
+      },
+      {
+       "name": "pessimistic",
+       "passRatePct": 5,
+       "expectedAttempts": 20,
+       "costUsd": 1980,
+       "costWithDealUsd": null
+      }
+     ],
+     "range": {
+      "lowUsd": 495,
+      "highUsd": 1980,
+      "withDealLowUsd": null,
+      "withDealHighUsd": null
+     },
+     "attemptsFor90Pct": 22,
+     "costFor90PctUsd": 2178,
+     "luck": {
+      "p10Attempts": 1,
+      "p90Attempts": 22,
+      "p10CostUsd": 99,
+      "p90CostUsd": 2178
+     },
+     "refund": null,
+     "formula": "expected cost = first attempt fee + (1/passRate - 1) x retry cost + activation fee; expected attempts = 1/passRate (each attempt independent)",
+     "ruleText": "Price $99; not recorded: our notes for this plan do not state an activation fee.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": {
+      "date": "2026-11-20",
+      "field": "50K Growth.priceUsd",
+      "summary": "50K Growth price cut from $109 to $99",
+      "source": "https://tradeify.co/rules"
+     },
+     "lastChangedNote": "last dated change 2026-11-20"
+    }
+   ],
+   "assumptions": [
+    "Each attempt is independent with the same pass rate; expected attempts = 1 / pass rate.",
+    "Fees are the list prices we record (standard price, no promo) unless a deal is applied; taxes, platform or data fees are not included.",
+    "A fee refunded with a later payout is not subtracted (this is the cost to reach a funded account).",
+    "No active percentage deal covers these plans."
+   ],
+   "checkedAt": "2026-12-01T06:00:00.000Z",
+   "sources": [
+    {
+     "label": "Tradeify official pricing/rules",
+     "url": "https://tradeify.co/rules"
+    }
+   ]
+  }
+ },
+ "[\"/api/tools/cost-to-funded\",{\"firm\":\"tradeify\",\"plan\":\"100K Growth\",\"passRatePct\":\"25\",\"applyDeal\":\"false\"},[]]": {
+  "status": 200,
+  "body": {
+   "firm": {
+    "slug": "tradeify",
+    "name": "Tradeify"
+   },
+   "plans": [
+    {
+     "plan": {
+      "name": "100K Growth",
+      "accountSize": 100000,
+      "priceUsd": 179,
+      "steps": 1,
+      "source": "https://tradeify.co/rules"
+     },
+     "billing": "one-time",
+     "evaluationFee": {
+      "listUsd": 179,
+      "usd": 179,
+      "basis": "one-time evaluation price (list)"
+     },
+     "retry": {
+      "usd": 179,
+      "basis": "no reset price recorded: a retry is priced as a new purchase"
+     },
+     "activationFee": {
+      "usd": null,
+      "basis": "not recorded: our notes for this plan do not state an activation fee; counted as $0",
+      "alternatives": []
+     },
+     "deal": null,
+     "dealsSkipped": [],
+     "passRate": {
+      "pct": 25,
+      "lowPct": 25,
+      "highPct": 25,
+      "origin": "input",
+      "label": "Your pass rate: 25% per attempt.",
+      "source": null
+     },
+     "scenarios": [
+      {
+       "name": "expected",
+       "passRatePct": 25,
+       "expectedAttempts": 4,
+       "costUsd": 716,
+       "costWithDealUsd": null
+      },
+      {
+       "name": "optimistic",
+       "passRatePct": 25,
+       "expectedAttempts": 4,
+       "costUsd": 716,
+       "costWithDealUsd": null
+      },
+      {
+       "name": "pessimistic",
+       "passRatePct": 25,
+       "expectedAttempts": 4,
+       "costUsd": 716,
+       "costWithDealUsd": null
+      }
+     ],
+     "range": {
+      "lowUsd": 716,
+      "highUsd": 716,
+      "withDealLowUsd": null,
+      "withDealHighUsd": null
+     },
+     "attemptsFor90Pct": 9,
+     "costFor90PctUsd": 1611,
+     "luck": {
+      "p10Attempts": 1,
+      "p90Attempts": 9,
+      "p10CostUsd": 179,
+      "p90CostUsd": 1611
+     },
+     "refund": null,
+     "formula": "expected cost = first attempt fee + (1/passRate - 1) x retry cost + activation fee; expected attempts = 1/passRate (each attempt independent)",
+     "ruleText": "Price $179; not recorded: our notes for this plan do not state an activation fee.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": {
+      "date": "2026-11-20",
+      "field": "50K Growth.priceUsd",
+      "summary": "50K Growth price cut from $109 to $99",
+      "source": "https://tradeify.co/rules"
+     },
+     "lastChangedNote": "last dated change 2026-11-20"
+    }
+   ],
+   "assumptions": [
+    "Each attempt is independent with the same pass rate; expected attempts = 1 / pass rate.",
+    "Fees are the list prices we record (standard price, no promo) unless a deal is applied; taxes, platform or data fees are not included.",
+    "A fee refunded with a later payout is not subtracted (this is the cost to reach a funded account).",
+    "No active percentage deal covers these plans."
+   ],
+   "checkedAt": "2026-12-01T06:00:00.000Z",
+   "sources": [
+    {
+     "label": "Tradeify official pricing/rules",
+     "url": "https://tradeify.co/rules"
+    }
+   ]
+  }
+ },
+ "[\"/api/tools/check-rules\",{\"firm\":\"tradeify\",\"plan\":\"50K Growth\",\"days\":[{\"date\":\"2026-11-24\",\"pnl\":100}]},[]]": {
+  "status": 200,
+  "body": {
+   "firm": {
+    "slug": "tradeify",
+    "name": "Tradeify"
+   },
+   "plan": {
+    "name": "50K Growth",
+    "accountSize": 50000,
+    "priceUsd": 99,
+    "steps": 1,
+    "source": "https://tradeify.co/rules"
+   },
+   "phase": "challenge",
+   "step": 1,
+   "verdict": "breach",
+   "summary": "Tradeify 50K Growth (challenge): BREACH of consistency rule (soft: blocks passing/payout or pauses the day, the account stays open). 1 trading day(s), net $100. Not in our data: max position size, news trading, weekend holding, overnight holding.",
+   "input": {
+    "mode": "days",
+    "tradingDays": 1,
+    "trades": null,
+    "startingBalance": 50000,
+    "endBalance": 50100,
+    "netPnl": 100,
+    "firstDay": "2026-11-24",
+    "lastDay": "2026-11-24"
+   },
+   "checks": [
+    {
+     "rule": "daily_loss",
+     "label": "Daily loss limit",
+     "status": "not_applicable",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "This plan has no daily loss limit.",
+     "ruleText": "Daily loss: none.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "max_drawdown",
+     "label": "Max drawdown",
+     "status": "pass",
+     "hardFail": true,
+     "closeness": {
+      "used": 0,
+      "limit": 2000,
+      "usedPct": 0,
+      "remaining": 2000,
+      "remainingPct": 100,
+      "at": "2026-11-24",
+      "unit": "usd"
+     },
+     "detail": "$2,000 max loss (4%), end-of-day trailing: the floor moves up with the highest closing balance. Closest point 2026-11-24: $2,000 above the floor of $48,000 (0% of the allowance used). Floor now $48,100, balance $50,100.",
+     "ruleText": "Max loss: 4% of the account size (eod-trailing).",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "consistency",
+     "label": "Consistency rule",
+     "status": "breach",
+     "hardFail": false,
+     "closeness": {
+      "used": 100,
+      "limit": 40,
+      "usedPct": 250,
+      "remaining": -60,
+      "remainingPct": -150,
+      "at": "2026-11-24",
+      "unit": "usd"
+     },
+     "detail": "Best day 2026-11-24: $100 = 100% of total profit $100 (limit 40%). Over the limit: total profit must reach about $250 ($150 more) before you can pass or be paid; most firms do not end the account for this.",
+     "ruleText": "Consistency: best day at most 40%.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "min_trading_days",
+     "label": "Minimum trading days",
+     "status": "pass",
+     "hardFail": false,
+     "closeness": {
+      "used": 1,
+      "limit": 1,
+      "usedPct": 100,
+      "remaining": 0,
+      "remainingPct": 0,
+      "at": "2026-11-24",
+      "unit": "days"
+     },
+     "detail": "1 trading days, minimum 1 met.",
+     "ruleText": "Minimum trading days: 1.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "profit_target",
+     "label": "Profit target (step 1 of 1)",
+     "status": "in_progress",
+     "hardFail": false,
+     "closeness": {
+      "used": 100,
+      "limit": 3000,
+      "usedPct": 3.3,
+      "remaining": 2900,
+      "remainingPct": 96.7,
+      "at": "2026-11-24",
+      "unit": "usd"
+     },
+     "detail": "Profit $100 of $3,000 (6%), 3.3% of the way; $2,900 to go.",
+     "ruleText": "Profit target: step 1 6%.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "max_position_size",
+     "label": "Max position size",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "No maximum position size recorded for this plan.",
+     "ruleText": "Position size: not recorded.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "news_trading",
+     "label": "News trading",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "News trading rule not recorded for Tradeify.",
+     "ruleText": "News trading: not recorded.",
+     "source": null,
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "weekend_holding",
+     "label": "Weekend holding",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "Weekend holding rule not recorded for Tradeify.",
+     "ruleText": "Weekend holding: not recorded.",
+     "source": null,
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "overnight_holding",
+     "label": "Overnight holding",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "No overnight-holding restriction recorded for this plan.",
+     "ruleText": "Overnight holding: not recorded.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    }
+   ],
+   "assumptions": [
+    "Each days[] entry is one trading day; without low/high the intraday low and high are taken as min(0, pnl) and max(0, pnl).",
+    "Balances move by closed P&L only. Open (unrealised) losses are not in the input, so equity-based limits can be hit earlier than shown here.",
+    "Warn threshold: 80% of a limit used.",
+    "Trailing drawdown starts from a high-water mark of $50,000; open-profit peaks are not in the input.",
+    "No lock level recorded for the trailing floor, so it keeps trailing."
+   ],
+   "checkedAt": "2026-12-01T06:00:00.000Z",
+   "sources": [
+    {
+     "label": "Tradeify official rules",
+     "url": "https://tradeify.co/rules"
+    }
+   ]
+  }
+ },
+ "[\"/api/tools/check-rules\",{\"firm\":\"tradeify\",\"plan\":\"100K Growth\",\"days\":[{\"date\":\"2026-11-24\",\"pnl\":100}]},[]]": {
+  "status": 200,
+  "body": {
+   "firm": {
+    "slug": "tradeify",
+    "name": "Tradeify"
+   },
+   "plan": {
+    "name": "100K Growth",
+    "accountSize": 100000,
+    "priceUsd": 179,
+    "steps": 1,
+    "source": "https://tradeify.co/rules"
+   },
+   "phase": "challenge",
+   "step": 1,
+   "verdict": "breach",
+   "summary": "Tradeify 100K Growth (challenge): BREACH of consistency rule (soft: blocks passing/payout or pauses the day, the account stays open). 1 trading day(s), net $100. Not in our data: max position size, news trading, weekend holding, overnight holding.",
+   "input": {
+    "mode": "days",
+    "tradingDays": 1,
+    "trades": null,
+    "startingBalance": 100000,
+    "endBalance": 100100,
+    "netPnl": 100,
+    "firstDay": "2026-11-24",
+    "lastDay": "2026-11-24"
+   },
+   "checks": [
+    {
+     "rule": "daily_loss",
+     "label": "Daily loss limit",
+     "status": "not_applicable",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "This plan has no daily loss limit.",
+     "ruleText": "Daily loss: none.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "max_drawdown",
+     "label": "Max drawdown",
+     "status": "pass",
+     "hardFail": true,
+     "closeness": {
+      "used": 0,
+      "limit": 3500,
+      "usedPct": 0,
+      "remaining": 3500,
+      "remainingPct": 100,
+      "at": "2026-11-24",
+      "unit": "usd"
+     },
+     "detail": "$3,500 max loss (3.5%), end-of-day trailing: the floor moves up with the highest closing balance. Closest point 2026-11-24: $3,500 above the floor of $96,500 (0% of the allowance used). Floor now $96,600, balance $100,100.",
+     "ruleText": "Max loss: 3.5% of the account size (eod-trailing).",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "consistency",
+     "label": "Consistency rule",
+     "status": "breach",
+     "hardFail": false,
+     "closeness": {
+      "used": 100,
+      "limit": 40,
+      "usedPct": 250,
+      "remaining": -60,
+      "remainingPct": -150,
+      "at": "2026-11-24",
+      "unit": "usd"
+     },
+     "detail": "Best day 2026-11-24: $100 = 100% of total profit $100 (limit 40%). Over the limit: total profit must reach about $250 ($150 more) before you can pass or be paid; most firms do not end the account for this.",
+     "ruleText": "Consistency: best day at most 40%.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "min_trading_days",
+     "label": "Minimum trading days",
+     "status": "pass",
+     "hardFail": false,
+     "closeness": {
+      "used": 1,
+      "limit": 1,
+      "usedPct": 100,
+      "remaining": 0,
+      "remainingPct": 0,
+      "at": "2026-11-24",
+      "unit": "days"
+     },
+     "detail": "1 trading days, minimum 1 met.",
+     "ruleText": "Minimum trading days: 1.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "profit_target",
+     "label": "Profit target (step 1 of 1)",
+     "status": "in_progress",
+     "hardFail": false,
+     "closeness": {
+      "used": 100,
+      "limit": 6000,
+      "usedPct": 1.7,
+      "remaining": 5900,
+      "remainingPct": 98.3,
+      "at": "2026-11-24",
+      "unit": "usd"
+     },
+     "detail": "Profit $100 of $6,000 (6%), 1.7% of the way; $5,900 to go.",
+     "ruleText": "Profit target: step 1 6%.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "max_position_size",
+     "label": "Max position size",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "No maximum position size recorded for this plan.",
+     "ruleText": "Position size: not recorded.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "news_trading",
+     "label": "News trading",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "News trading rule not recorded for Tradeify.",
+     "ruleText": "News trading: not recorded.",
+     "source": null,
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "weekend_holding",
+     "label": "Weekend holding",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "Weekend holding rule not recorded for Tradeify.",
+     "ruleText": "Weekend holding: not recorded.",
+     "source": null,
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    },
+    {
+     "rule": "overnight_holding",
+     "label": "Overnight holding",
+     "status": "not_recorded",
+     "hardFail": null,
+     "closeness": null,
+     "detail": "No overnight-holding restriction recorded for this plan.",
+     "ruleText": "Overnight holding: not recorded.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    }
+   ],
+   "assumptions": [
+    "Each days[] entry is one trading day; without low/high the intraday low and high are taken as min(0, pnl) and max(0, pnl).",
+    "Balances move by closed P&L only. Open (unrealised) losses are not in the input, so equity-based limits can be hit earlier than shown here.",
+    "Warn threshold: 80% of a limit used.",
+    "Trailing drawdown starts from a high-water mark of $100,000; open-profit peaks are not in the input.",
+    "No lock level recorded for the trailing floor, so it keeps trailing."
+   ],
+   "checkedAt": "2026-12-01T06:00:00.000Z",
+   "sources": [
+    {
+     "label": "Tradeify official rules",
+     "url": "https://tradeify.co/rules"
+    }
+   ]
+  }
+ },
+ "[\"/api/tools/payout-calendar\",{\"firm\":\"phidias\",\"startDate\":\"2026-12-01\"},[]]": {
+  "status": 200,
+  "body": {
+   "firm": {
+    "slug": "phidias",
+    "name": "Phidias"
+   },
+   "asOf": "2026-12-02",
+   "countsTradingDays": "Monday to Friday (UTC); exchange holidays are not modelled",
+   "plans": [
+    {
+     "plan": {
+      "name": "50K Static",
+      "accountSize": 50000,
+      "priceUsd": 120,
+      "steps": 1,
+      "source": "https://phidiaspropfirm.com/rules"
+     },
+     "anchor": {
+      "kind": "start",
+      "date": "2026-12-01"
+     },
+     "cadence": {
+      "kind": "interval",
+      "every": 7,
+      "unit": "calendar",
+      "minCalendarDays": null,
+      "first": {
+       "n": 7,
+       "unit": "calendar"
+      },
+      "text": "weekly",
+      "firstPayoutDays": 7
+     },
+     "dates": [
+      {
+       "n": 1,
+       "date": "2026-12-08",
+       "status": "upcoming",
+       "basis": "first payout after 7 calendar days from the start (firstPayoutDays 7)"
+      },
+      {
+       "n": 2,
+       "date": "2026-12-15",
+       "status": "upcoming",
+       "basis": "cycle: every 7 calendar days after the previous payout"
+      },
+      {
+       "n": 3,
+       "date": "2026-12-22",
+       "status": "upcoming",
+       "basis": "cycle: every 7 calendar days after the previous payout"
+      }
+     ],
+     "repeats": null,
+     "conditions": [
+      "Cadence as published: weekly."
+     ],
+     "ruleText": "Payout cadence: weekly; first payout after 7 days; min trading days not recorded.",
+     "source": "https://phidiaspropfirm.com/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": null,
+     "lastChangedNote": "no dated change logged for this rule; data last checked 2026-12-01"
+    }
+   ],
+   "assumptions": [
+    "Earliest possible dates: a cycle counted in winning or profitable days assumes every trading day qualifies; each losing or small day pushes the date back by one trading day.",
+    "The start date counts as trading day 1 when it is a trading day.",
+    "Dates are when you can request; processing time is extra (see the conditions)."
+   ],
+   "checkedAt": "2026-12-01T06:00:00.000Z",
+   "sources": [
+    {
+     "label": "Phidias official rules",
+     "url": "https://phidiaspropfirm.com/rules"
+    }
+   ]
+  }
+ },
+ "[\"/api/tools/cost-to-funded\",{\"firm\":\"tradeify\",\"accountSize\":\"50000\"},[{\"id\":\"tradeify-growth-30\",\"firm\":\"tradeify\",\"name\":\"Tradeify\",\"title\":\"30% off Growth accounts\",\"kind\":\"code\",\"pctMax\":30,\"code\":\"GROW30\",\"appliesTo\":\"Growth evaluations\",\"start\":null,\"end\":\"2026-12-31\",\"source\":\"https://tradeify.co/deal\",\"sourceKind\":\"site\",\"origin\":\"curated\",\"firstSeen\":\"2026-11-25\",\"lastSeen\":\"2026-12-02\",\"status\":\"active\",\"endedOn\":null,\"endingSoon\":false,\"isNew\":false,\"assetClass\":\"futures\",\"checkedAt\":\"2026-12-02T06:00:00Z\",\"emailSeenAt\":null}]]": {
+  "status": 200,
+  "body": {
+   "firm": {
+    "slug": "tradeify",
+    "name": "Tradeify"
+   },
+   "plans": [
+    {
+     "plan": {
+      "name": "50K Growth",
+      "accountSize": 50000,
+      "priceUsd": 99,
+      "steps": 1,
+      "source": "https://tradeify.co/rules"
+     },
+     "billing": "one-time",
+     "evaluationFee": {
+      "listUsd": 99,
+      "usd": 99,
+      "basis": "one-time evaluation price (list)"
+     },
+     "retry": {
+      "usd": 99,
+      "basis": "no reset price recorded: a retry is priced as a new purchase"
+     },
+     "activationFee": {
+      "usd": null,
+      "basis": "not recorded: our notes for this plan do not state an activation fee; counted as $0",
+      "alternatives": []
+     },
+     "deal": {
+      "id": "tradeify-growth-30",
+      "title": "30% off Growth accounts",
+      "code": "GROW30",
+      "pctMax": 30,
+      "appliesTo": "Growth evaluations",
+      "end": "2026-12-31",
+      "source": "https://tradeify.co/deal",
+      "note": "Up to 30% off, applied to evaluation fees only (not resets, activation or later subscription months). Check it covers this plan: \"Growth evaluations\"."
+     },
+     "dealsSkipped": [],
+     "passRate": {
+      "pct": 10,
+      "lowPct": 5,
+      "highPct": 20,
+      "origin": "default",
+      "label": "Default assumption, not measured for this firm or plan: 10% chance to pass per attempt, range 5% to 20%. Send passRatePct (and passRateLowPct/passRateHighPct) with your own estimate.",
+      "source": null
+     },
+     "scenarios": [
+      {
+       "name": "expected",
+       "passRatePct": 10,
+       "expectedAttempts": 10,
+       "costUsd": 990,
+       "costWithDealUsd": 693
+      },
+      {
+       "name": "optimistic",
+       "passRatePct": 20,
+       "expectedAttempts": 5,
+       "costUsd": 495,
+       "costWithDealUsd": 346.5
+      },
+      {
+       "name": "pessimistic",
+       "passRatePct": 5,
+       "expectedAttempts": 20,
+       "costUsd": 1980,
+       "costWithDealUsd": 1386
+      }
+     ],
+     "range": {
+      "lowUsd": 495,
+      "highUsd": 1980,
+      "withDealLowUsd": 346.5,
+      "withDealHighUsd": 1386
+     },
+     "attemptsFor90Pct": 22,
+     "costFor90PctUsd": 2178,
+     "luck": {
+      "p10Attempts": 1,
+      "p90Attempts": 22,
+      "p10CostUsd": 99,
+      "p90CostUsd": 2178
+     },
+     "refund": null,
+     "formula": "expected cost = first attempt fee + (1/passRate - 1) x retry cost + activation fee; expected attempts = 1/passRate (each attempt independent)",
+     "ruleText": "Price $99; not recorded: our notes for this plan do not state an activation fee.",
+     "source": "https://tradeify.co/rules",
+     "checkedAt": "2026-12-01T06:00:00.000Z",
+     "lastChanged": {
+      "date": "2026-11-20",
+      "field": "50K Growth.priceUsd",
+      "summary": "50K Growth price cut from $109 to $99",
+      "source": "https://tradeify.co/rules"
+     },
+     "lastChangedNote": "last dated change 2026-11-20"
+    }
+   ],
+   "assumptions": [
+    "Each attempt is independent with the same pass rate; expected attempts = 1 / pass rate.",
+    "Fees are the list prices we record (standard price, no promo) unless a deal is applied; taxes, platform or data fees are not included.",
+    "A fee refunded with a later payout is not subtracted (this is the cost to reach a funded account).",
+    "Deal applied where it covers the plan: \"30% off Growth accounts\" (up to 30%). Pass applyDeal=false for list prices only."
+   ],
+   "checkedAt": "2026-12-01T06:00:00.000Z",
+   "sources": [
+    {
+     "label": "Tradeify official pricing/rules",
+     "url": "https://tradeify.co/rules"
+    },
+    {
+     "label": "Tradeify deal: 30% off Growth accounts",
+     "url": "https://tradeify.co/deal"
+    }
+   ]
+  }
+ }
+}
