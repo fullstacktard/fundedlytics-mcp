@@ -1,6 +1,6 @@
 {
   "name": "fundedlytics-mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "mcpName": "com.fundedlytics/mcp",
   "description": "MCP server for Fundedlytics: prop-firm payouts verified on-chain, firm rules, accounts and deals. 26 read-only tools.",
   "type": "module",
