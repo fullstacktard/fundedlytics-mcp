@@ -1,5 +1,7 @@
 # Fundedlytics MCP server
 
+[![fullstacktard/fundedlytics-mcp MCP server](https://glama.ai/mcp/servers/fullstacktard/fundedlytics-mcp/badges/score.svg)](https://glama.ai/mcp/servers/fullstacktard/fundedlytics-mcp)
+
 Prop firm intelligence for AI agents, from [Fundedlytics](https://fundedlytics.com): firm rankings, rules side by side,
 a dated rule-change log, checks of your trades against a plan's rules, cost to get funded, live deals, and on-chain
 payouts per firm. 26 read-only tools. Every result includes `sources` URLs to cite.
@@ -27,7 +29,9 @@ Also listed as:
 
 - Official MCP Registry: `com.fundedlytics/mcp`
 - Claude connectors directory: https://claude.ai/directory/connectors/fundedlytics
-- Glama: https://glama.ai/mcp/connectors/com.fundedlytics/mcp
+- Glama: https://glama.ai/mcp/servers/fullstacktard/fundedlytics-mcp (server) and
+  https://glama.ai/mcp/connectors/com.fundedlytics/mcp (remote connector). On Glama you can browse the tools, check the
+  quality score and try the server in the browser with the [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Install
 
